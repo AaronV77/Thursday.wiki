@@ -1,22 +1,22 @@
 back - This command will return you to the previous path that you were at. Takes no other arguments.
 
-bash - This command will launch an instance of bash. Takes no other commands with it. Takes no other arguments.
+bash - This command will launch an instance of bash. Takes no other commands or arguments with it.
 
-cd - This command will move the user throughout the file hierarchy. Takes one argument, that should be a path.
+cd - This command will move the user throughout the file hierarchy. Takes one argument and should be a path or directory.
 
-color - This command will either turn the color on and off or change the color. Takes one and no arguments. The first option will change the color when a number is given 0 - 15, and the second option will turn the color on and off.
+color - The command when ran by itself will turn the color on or off. If you give the command a number between 0 - 15 will change the color of the output on the terminal.
 
-commands - This command will display all the special commands that this application can take. Takes no other arguments.
+commands - This command will display all the special commands that Thursday can take. Takes no other arguments.
 
-compress - This command will compress a directory for the user. Takes one argument, and is the file that you want to compress.
+compress - This command will compress a directory / folder for the user. Takes one argument and is the file / directory that you want to compress.
 
-cp - This command will copy any directory or file to a location that the user wants. Takes a file or directory, a path, and if the user wants to a -m argument if the user wants to move to that directory as well.
+cp - This command will copy any folder or file to the location that the user wants to put the contents in. This command takes can take up to three arguments, the first two are required, the third is optional. The first argument is the file / folder that you want to copy, the second is the destination of where to put that file / folder to. Lastly the third argument is the -m argument, which will move the user into that directory.
 
 date - This command will display the current date. Takes no other argument.
 
-decompress - This command will decompress a directory for the user. Takes one argument, and is the file you want to decompress.
+decompress - This command will decompress a file for the user. Takes one argument, and is the file you want to decompress.
  
-debug - This command will turn on all of the debug statements within the program. Takes no other commands with it.
+debug - This command will turn on or off all of the debug statements within the program. Takes no other commands with it.
 
 decrypt - This command will take a message and decrypt it using a key.Takes two arguments, the first is the key and the last is the string you want to decrypt.
 
