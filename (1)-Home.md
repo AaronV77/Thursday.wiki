@@ -6,4 +6,4 @@ Talk about issue template.
 
 Talk about pull request template.
 
-Discuss the layout of the wiki.
+Discuss the wiki layout.
