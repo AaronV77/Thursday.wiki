@@ -6,7 +6,7 @@ I know that this repository is not going to attract a big audience / community b
 
 How to get started with Thursday...
 
-Getting started is super easy, all you have to do is run the setup script in the main directory, and let it build. When it is finished, within the build directory, run the following command: ./Thurs and it will run. There is nothing to configure, but give the project a second to setup. From there do these helpful commands separate to get started: commands, and usage. 
+Getting started is super easy, all you have to do is run the setup script in the main directory, and let it build. When it is finished, move within the build directory, run the following command: ./Thurs and it will run. There is nothing to configure, but give the project a second to setup. From there do these helpful commands separate to get started: commands, and usage. 
 
 Thanks,
 
