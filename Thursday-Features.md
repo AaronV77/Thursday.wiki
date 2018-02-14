@@ -1,6 +1,7 @@
 # What features make Thursday shine?
 
 - Simpler to understand commands and how to use them. 
+- The ability to add commands and turn off all Thursday commands.
 - The back command, which will put the user in the previous directory they were in without having to do any setup.
 - The Home key button, this will put the user's cursor at the beginning of the incoming command input.
 - The End key button, this will put the user's cursor at the end of the incoming command input.
