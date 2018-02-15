@@ -20,9 +20,9 @@ Then, from there I take the vector full of tokens that came from the Check_Input
 
 Now, this is not the same for the Operator_Command_Parse_Loop method. This method is looking for operators and making sure that the operators that are within the input follow the three rules of operator input. They are given here:
 
-Rule #1: You cannot have standard out before standard in.
-Rule #2: You can have standard out and standard error after a pipe but not standard in.
-Rule #3: You can only have one standard out and standard in each input section.
+- Rule #1: You cannot have standard out before standard in.
+- Rule #2: You can have standard out and standard error after a pipe but not standard in.
+- Rule #3: You can only have one standard out and standard in each input section.
 
 Now these are the rules for the input of Thursday, I tried to figure out all the different possibilities that a normal shell like Bash can take but man that is a lot of variations of command input. Some of the complex commands get very cryptic to understand, but hey I'm only human in this shell is for education purposes! So with those three rules I take the command and operators and handle them and execute them accordingly. From here that when output is being displayed to the screen.
 
