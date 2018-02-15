@@ -1,4 +1,4 @@
-back - This command will return you to the previous path that you were at. Takes no other arguments.
+**back** - This command will return you to the previous path that you were at. Takes no other arguments.
 
 bash - This command will launch an instance of bash. Takes no other commands or arguments with it.
 
