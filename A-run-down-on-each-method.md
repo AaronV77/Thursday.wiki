@@ -1,5 +1,5 @@
 
-**Thursday()**/n
+**Thursday()**<br/>
 The constructor is just setting up all the variables and getting
 the basic information of the current process. So we load all the basic
 identifiers and get the current path that the shell is in, and create 
