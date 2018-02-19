@@ -118,7 +118,7 @@ and exec the command with its arguments and current environment. Then
 we wait for the command, and clean up our array of pointers. This 
 method was last updated on 2/18/2018.
 
-**void Exec_Redirection(std::string standard_in_file, bool standard_out_append, std::string standard_out_file,<br/>
+**void Exec_Redirection(std::string standard_in_file, bool standard_out_append, std::string standard_out_file,
 bool standard_error_append, std::string standard_error_file, std::vector<std::string> commands, char * envp[])**<br/>
 This method is for executing system level commands that Thursday
 cannot process. How this method work is by looping through the arguments
@@ -194,7 +194,7 @@ create a definition string and present it to the user.
 **void SearchCommands(std::vector<std::string>incomingInput, int signal, char * envp[])**<br/>
 ---- Gettting updated / Worked on ----
 
-**void SetupAndCloseSystem(int argc, char **)**<br/>
+**void SetupAndCloseSystem(int argc, char * envp[])**<br/>
 This method gets the system's environment, thursday commands,
 and path vectors setup correctly. I would do this in the constructor 
 but we need the envp variable. How this method works is buy setting
