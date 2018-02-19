@@ -19,8 +19,37 @@ in the command parser. There is also a check to see if the Thursday
 command switch is on or off. If off, then all commands go to the 
 exec, and if on they get executed on our end.
 
-**int Check_Input_Loop(std::string incoming_input, char * envp[])**<br/>
----- In progress ----
+**voidCheck_Input_Loop(std::string incoming_input, char * envp[])**<br/>
+This method does a lot for the system and is going to be hard to explain in one short paragraph.
+The overview for this method is that it takes an incoming string and checks for errors in the input, if
+there are no errors it either passes it along to the next method for parsing. Some of the things that this
+method checks for is the correct number of these characters ", ', ), (, {, }, [, ], and to make sure that there
+are not more than one operator next to one another. Lastly this method is also tokening up the string as
+well. How this method works is by looping through the incoming string character by character, and checking 
+for the following characters ", ', ), (, {, }, [, ], >, <, and |. For the first nine characters we are only checking
+for them if we have not already found one of the others. With these nine characters if I have found one of 
+them, then I am adding the characters to a string to keep everything together until I find that special 
+character again. I do something special with these ), (, {, }, [, ], characters and that is make sure that 
+I have not refound the same starting character once I already have. Right now I can only find one set of these
+characters at this time. I am also checking for ampersands and making sure that there is not more than one of
+them in a section of input. I do this by making keeping track of how many arguments / commands that I've found
+and if I find an ampersand on the first argument then we are fine, else we display an error. How I am checking for
+operators next to each other is by checking after a space is found to make sure that it is not another operator. 
+Now this ">>" is allowable so I just ignore the standard out operator, but I use two sets of flags to get this 
+task accomplished. In the middle of this algorithm is where I add the character we are currently looking at, if
+one of the special containers ), (, {, }, [, ], was found then I just add to that string or to the token string.
+There is also the option of skipping the character if I had to add it to a string some where previously in the 
+algorithm. Next I am checking for spaces, semicolons, or the last character in the string. If a space is found
+then we have to add it to the vector, but we check for ampersands, if we have an operator that we can accept, and
+make sure that there is not another operator found after the space. How I check for operators next to each other is
+once I find an operator that I can accept, and process a space, I set another flag that. If I find another space, 
+I check to see if that flag is set and if I have found another operator some where within that incoming token. If I
+find it then there is an error. Lastly if I find a semicolon or the last character then I make sure to check to make
+sure that all special characters boolean values are all false, then I do relatively the same thing I do when I find
+a space. I check for ampersands and operators, the only thing that I don't check / do is make sure that there is another
+not another operating coming next because a semicolon is the reset. If  I find another operator after the semicolon its 
+fine, and if I'm on the last character then who cares. If an operator was found then we send the vector to the 
+Operator_Command_Parse_Loop method, and if not then we go to the Basic_Command_Parse_Loop method.
 
 **void ColorChange(std::string sentence, int signal)**<br/>
 This method controls what color to pick for the output. Error 
@@ -159,13 +188,55 @@ the file, looping through the file, and looking for the command that
 the user wants to look up. Once found I create a definition string and
 print it to the screen.
 
-**int Operator_Command_Parse_Loop(std::vector<std::string> incoming_commands, char * envp[])**<br/>
----- In Progress ----
+**void Operator_Command_Parse_Loop(std::vector<std::string> incoming_commands, char * envp[])**<br/>
+This method is where I come to process all the incoming operators that are in the vector.
+There three rules to follow when looking into this method. Rule #1: You cannot have standard out
+before standard in. Rule #2: You can have standard out and standard error after a pipe but not standard in.
+Rule #3: You can only have one standard out and standard in each input section. How this method works
+is by looping through the entire vector that was passed in. We check for operators, and make sure that
+they are not the first argument in the vector. Each operator does something different, and by following the
+rules, if standard out is found first or after a pipe is found, standard in is closed until a semicolon is
+found. If we find more than one standard error then we just over write it and move forward.
+
+Starting with standard input, I check to make sure that we have not already found standard in, and if we did 
+print an error. Else I store the in word in a vector, turn on some flags, and do a check to see if there is 
+only one argument after standard in. There can only be one argument after any standard in, standard out, and 
+standard error. The only argument that should come after any one of these is a file. So I do a check to make 
+sure that there is an operator 2 arguments ahead in the vector. If I over index then we are fine, else there 
+is an error. Next I increment the loop iterator to look at the next item, check to make sure that there is not a 
+semicolon at the end of the argument. If there was then we set a flag to reset, and get rid of the character 
+off the item. Then finally save the file path. 
+
+Next with standard error, I do not care if we keep finding standard error, just because I will just keep over 
+writing the file. Now there is something special to the standard out and standard error operators, you can 
+add / append to the file if you have used them before hand. So the first thing I do when checking for standard 
+error is look for the append operator "2>>" if found I set a flag, else we just keep moving forward. I store the error in the vector and set some flags. I do the same thing that I did in the standard in operato and check 
+to see if there is only one argument after it. You can read how I did this in standard in section. 
+
+Next with standard output, the first thing I do is make sure that I have not already found a standard out operator, 
+then check to see if I have either one of the following operators ">>" or "1>>". These will append to the file like 
+I have mentioned before. Then I set some flags, turn off the ability to go into the standard in section of the code. 
+After that I then do the same thing and make sure that there is only one argument after the opeator, look in standard 
+input for more information.
+
+Coming in last is the pipe operator. This is the most complex operator out of all four. First thing that I do is 
+turn off standard in and reset some other flags. Next, if there are not operators found, and if the pipe flag has 
+not already been found then we exec with just the standard output file, which will be a temp filename, becasue we know
+that there are going to be commands coming after the operator. Else if we have already found a pipe opeator and now 
+that we found another, then we exec with incoming standard input from the previous commands and have another standard 
+output temp file. Now if we found operators before the pipe operator then we loop through looking for which ones 
+that we found. We only want to run one of the operators because when I send everything to the exec funciton I am passing 
+arguments to it if standard out was found as well. The same thing goes for standard out but if I have not found a pipe 
+flag before and standard out operator was found first then there is no need for a standard input argument. Else I send 
+everything over to the exec function, then afterwards I give the standard input file the standard output file name 
+because if the output was saved then the new input needs to have that information.
+
+I clean up after the pipe command and clear out the vectors. Now if I find a semicolon or we have found the last item 
+in the vector, then we do almost the exact same steps that we did in the pipe operator here.
 
 **void PromptDisplay()**<br/>
 This method builds the prompt to be displayed onto the screen
-for the user. Every option has a different prompt setup. This method
-was last updated on 2/18/2018.
+for the user. Every option has a different prompt setup.
 
 **void Recursive_Directory_Search(std::string path, std::string searchWord, bool showDirectories)**<br/>
 This method is a recursive search algorithm to loop through all
