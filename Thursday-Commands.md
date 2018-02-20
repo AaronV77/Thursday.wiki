@@ -52,6 +52,8 @@
 
 **setenv** - This command will set an environment variable to the bash global system. Takes two arguments, the first being the name of the variable and the second being the value for the variable. The system will not allow you to have two of the same global variable name.
 
+**shutdown** - This command will shutdown the machine.
+
 **time** - This command will display the current time. Takes no other arguments.
 
 **uid** - This command will display the user ID number. Takes no other arguments.
