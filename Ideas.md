@@ -1,0 +1,1 @@
+1. I want there to be a way to make working on applications a little easier. Such that when you run the same three things for a given day, that you can do something quicker than making a Bash alias or one command to plug through possibly. Just thoughts.
